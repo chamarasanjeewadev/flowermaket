@@ -3,6 +3,7 @@ import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Alert, AlertDescription } from "@flowers/ui/components/alert";
 import { Button } from "@flowers/ui/components/button";
 import { Input } from "@flowers/ui/components/input";
+import { PasswordInput } from "../components/PasswordInput";
 import { Label } from "@flowers/ui/components/label";
 import { Loader2 } from "lucide-react";
 import { safeRedirectPath } from "@flowers/api/redirect";
@@ -53,7 +54,7 @@ function LoginPage() {
     }
   }
 
-  const field = "mt-2 h-12 rounded-xl text-base";
+  const field = "mt-2 h-14 rounded-xl text-base";
   const label = "text-base font-medium";
   return (
     <AuthShell title={t.auth.welcomeBack} subtitle={t.auth.signInSub}>
@@ -75,7 +76,7 @@ function LoginPage() {
           </Button>
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {error && (
             <Alert variant="destructive">
               <AlertDescription>{error}</AlertDescription>
@@ -88,7 +89,7 @@ function LoginPage() {
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <form className="space-y-5" onSubmit={(e) => void handleSubmit(e)}>
+          <form className="space-y-4" onSubmit={(e) => void handleSubmit(e)}>
               <div>
                 <Label htmlFor="email" className={label}>{t.auth.email}</Label>
                 <Input
@@ -103,9 +104,8 @@ function LoginPage() {
               </div>
               <div>
                 <Label htmlFor="password" className={label}>{t.auth.password}</Label>
-                <Input
+                <PasswordInput
                   id="password"
-                  type="password"
                   autoComplete="current-password"
                   className={field}
                   placeholder={t.auth.passwordPlaceholder}
@@ -113,7 +113,7 @@ function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
-              <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-base font-semibold shadow-lg shadow-brand/25" disabled={busy}>
+              <Button type="submit" variant="brand" className="h-14 w-full rounded-xl text-lg font-semibold shadow-lg shadow-brand/25" disabled={busy}>
                 {busy ? <Loader2 className="animate-spin" /> : null}
                 {busy ? t.auth.signingIn : t.auth.signIn}
               </Button>

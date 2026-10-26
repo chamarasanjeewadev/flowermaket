@@ -3,6 +3,7 @@ import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import { Alert, AlertDescription } from "@flowers/ui/components/alert";
 import { Button } from "@flowers/ui/components/button";
 import { Input } from "@flowers/ui/components/input";
+import { PasswordInput } from "../components/PasswordInput";
 import { Label } from "@flowers/ui/components/label";
 import { Loader2 } from "lucide-react";
 import { signUp } from "../server/auth";
@@ -56,10 +57,10 @@ function RegisterPage() {
     }
   }
 
-  const field = "mt-2 h-12 rounded-xl text-base";
+  const field = "mt-2 h-14 rounded-xl text-base";
   return (
     <AuthShell title={t.auth.registerTitle} subtitle={t.auth.registerSub}>
-      <div className="space-y-5">
+      <div className="space-y-4">
         {error && (
           <Alert variant="destructive">
             <AlertDescription>{error}</AlertDescription>
@@ -78,7 +79,7 @@ function RegisterPage() {
           <span className="text-sm text-muted-foreground">{t.auth.or}</span>
           <span className="h-px flex-1 bg-border" />
         </div>
-        <form className="space-y-5" onSubmit={(e) => void handleSubmit(e)}>
+        <form className="space-y-4" onSubmit={(e) => void handleSubmit(e)}>
           <div>
             <Label htmlFor="email" className="text-base font-medium">{t.auth.email}</Label>
             <Input
@@ -93,9 +94,8 @@ function RegisterPage() {
           </div>
           <div>
             <Label htmlFor="password" className="text-base font-medium">{t.auth.password}</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="new-password"
               className={field}
               value={password}
@@ -103,7 +103,7 @@ function RegisterPage() {
             />
             <p className="mt-1.5 text-sm text-muted-foreground">{t.auth.passwordHint}</p>
           </div>
-          <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-base font-semibold shadow-lg shadow-brand/25" disabled={busy}>
+          <Button type="submit" variant="brand" className="h-14 w-full rounded-xl text-lg font-semibold shadow-lg shadow-brand/25" disabled={busy}>
             {busy ? <Loader2 className="animate-spin" /> : null}
             {busy ? t.auth.creating : t.auth.createAccountBtn}
           </Button>

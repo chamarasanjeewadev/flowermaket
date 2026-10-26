@@ -24,11 +24,15 @@ export interface SignInResult {
   message?: string;
 }
 
-/** Current site origin for OAuth redirects (env first, then the request). */
+/**
+ * Origin for OAuth / email-confirmation redirects: always the host the user is
+ * actually on (supplier.flowermarket.lk). SITE_URL is only a fallback, because
+ * a SITE_URL pointing at the main site would bounce suppliers to flowermarket.lk.
+ */
 function currentOrigin(): string {
-  const configured = getEnv().SITE_URL;
-  if (configured) return configured.replace(/\/$/, "");
-  return getRequestUrl().origin;
+  const requestOrigin = getRequestUrl().origin;
+  if (/^https?:\/\//.test(requestOrigin)) return requestOrigin;
+  return (getEnv().SITE_URL ?? requestOrigin).replace(/\/$/, "");
 }
 
 export const getSupplierSession = createServerFn({ method: "GET" }).handler(
@@ -77,6 +81,7 @@ export const signUp = createServerFn({ method: "POST" })
     const { error } = await supabase.auth.signUp({
       email: data.email,
       password: data.password,
+      options: { emailRedirectTo: `${currentOrigin()}/auth/callback` },
     });
     if (error) return { ok: false, message: error.message };
     return { ok: true };
