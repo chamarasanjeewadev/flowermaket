@@ -37,7 +37,7 @@ export const Route = createFileRoute("/auth/callback")({
         search: { error: result.message ?? "Sign-in failed." },
       });
     }
-    throw redirect({ href: safeRedirectPath(search.redirect) });
+    throw redirect({ href: result.next ?? safeRedirectPath(search.redirect) });
   },
   component: AuthCallbackPending,
 });
