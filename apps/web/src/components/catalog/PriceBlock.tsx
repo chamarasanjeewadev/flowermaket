@@ -1,6 +1,7 @@
 import { formatRupees } from "@flowers/api/money";
 import { cn } from "@flowers/ui/lib/utils";
 import { useT } from "../../i18n/react";
+import { SHOW_PRICES } from "../../lib/site";
 import { SavingsBadge } from "./SavingsBadge";
 
 /**
@@ -24,6 +25,7 @@ export function PriceBlock({
   className?: string;
 }) {
   const { t } = useT();
+  if (!SHOW_PRICES) return null;
   const isRange = priceMax != null && priceMax > price;
   const priceClass =
     size === "lg"

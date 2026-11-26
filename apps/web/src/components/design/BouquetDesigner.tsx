@@ -13,7 +13,7 @@ import {
 import { Button } from "@flowers/ui/components/button";
 import { type Locale } from "../../i18n";
 import { useT } from "../../i18n/react";
-import { siteUrl } from "../../lib/site";
+import { SHOW_PRICES, siteUrl } from "../../lib/site";
 import { useEnquiry } from "../../lib/enquiry";
 import { generateBouquetImage } from "../../server/bouquet";
 import { track } from "../../lib/analytics";
@@ -111,6 +111,7 @@ export default function BouquetDesigner({ flowers }: { flowers: ProductListItemD
       items: selection,
       locale,
       siteUrl: siteUrl(),
+      showPrices: SHOW_PRICES,
       designNote: status === "ready" ? "AI bouquet design attached" : undefined,
       designImageUrl: imageUrl ?? undefined,
     }),

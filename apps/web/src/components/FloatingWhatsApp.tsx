@@ -6,7 +6,7 @@ import {
 import { useRouterState } from "@tanstack/react-router";
 import { useT } from "../i18n/react";
 import { useEnquiry } from "../lib/enquiry";
-import { siteUrl } from "../lib/site";
+import { SHOW_PRICES, siteUrl } from "../lib/site";
 import { track } from "../lib/analytics";
 import { WhatsAppGlyph } from "./WhatsAppGlyph";
 
@@ -28,6 +28,7 @@ export function FloatingWhatsApp() {
     items: hydrated ? items : [],
     locale,
     siteUrl: siteUrl(),
+    showPrices: SHOW_PRICES,
   });
   const href = buildWhatsappUrl(text, WHATSAPP_NUMBER);
 

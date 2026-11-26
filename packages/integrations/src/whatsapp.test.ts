@@ -48,6 +48,17 @@ describe("buildEnquiryText", () => {
     expect(text).toContain("https://flowermarket.lk/en/products/spring-bouquet");
   });
 
+  it("omits prices when showPrices is false", () => {
+    const text = buildEnquiryText({
+      items: [roses],
+      locale: "en",
+      siteUrl: SITE,
+      showPrices: false,
+    });
+    expect(text).toContain("1. Red Roses (Wholesale) × 50");
+    expect(text).not.toContain("Rs");
+  });
+
   it("uses the Sinhala name and locale path when locale is si", () => {
     const text = buildEnquiryText({
       items: [roses],

@@ -19,7 +19,7 @@ import {
   type Locale,
 } from "../../i18n";
 import { useT } from "../../i18n/react";
-import { absoluteUrl, hreflangLinks } from "../../lib/site";
+import { SHOW_PRICES, absoluteUrl, hreflangLinks } from "../../lib/site";
 import {
   breadcrumbJsonLd,
   jsonLdScript,
@@ -218,17 +218,24 @@ function ShopPage() {
             )}
           </div>
 
-          <dl className="grid shrink-0 grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-card text-center">
+          <dl
+            className={cn(
+              "grid shrink-0 divide-x divide-border rounded-2xl border border-border bg-card text-center",
+              SHOW_PRICES ? "grid-cols-3" : "grid-cols-2",
+            )}
+          >
             <div className="px-4 py-3 sm:px-6">
               <dt className="text-xs text-muted-foreground">{t.shops.statProducts}</dt>
               <dd className="mt-0.5 font-display text-2xl">{products.length}</dd>
             </div>
-            <div className="px-4 py-3 sm:px-6">
-              <dt className="text-xs text-muted-foreground">{t.shops.statFrom}</dt>
-              <dd className="mt-1.5 text-sm font-semibold">
-                {minPrice === null ? "—" : formatRupees(minPrice)}
-              </dd>
-            </div>
+            {SHOW_PRICES && (
+              <div className="px-4 py-3 sm:px-6">
+                <dt className="text-xs text-muted-foreground">{t.shops.statFrom}</dt>
+                <dd className="mt-1.5 text-sm font-semibold">
+                  {minPrice === null ? "—" : formatRupees(minPrice)}
+                </dd>
+              </div>
+            )}
             <div className="px-4 py-3 sm:px-6">
               <dt className="text-xs text-muted-foreground">{t.shops.statLocation}</dt>
               <dd className="mt-1.5 inline-flex items-center gap-1 text-sm font-semibold">

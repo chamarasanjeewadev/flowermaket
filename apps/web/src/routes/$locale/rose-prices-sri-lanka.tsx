@@ -27,7 +27,7 @@ const SEO_PATH = "/rose-prices-sri-lanka";
 const FAQS = [
   {
     q: "How much do roses cost in Sri Lanka?",
-    a: "Rose prices in Sri Lanka vary by stem length, variety, season and how far the flowers travel before they reach you. A single retail rose from a florist is usually marked up well above what a grower is paid, while buying by the bunch or direct from a supplier lowers the per-stem price. On FlowerMarket.lk every listing shows the seller's own price up front, so you can compare before you enquire.",
+    a: "Rose prices in Sri Lanka vary by stem length, variety, season and how far the flowers travel before they reach you. A single retail rose from a florist is usually marked up well above what a grower is paid, while buying by the bunch or direct from a supplier lowers the per-stem price. On FlowerMarket.lk, send an enquiry and we confirm the current price with the seller before you commit.",
   },
   {
     q: "Why are roses from local florists more expensive?",
@@ -140,8 +140,8 @@ const MARKUP_CHAIN = [
 const PROMISE = [
   {
     icon: Tag,
-    title: "The price is on the listing",
-    body: "Every rose listing shows the seller's own price and minimum quantity up front — no quote-only guessing, no surprises at the counter.",
+    title: "Ask for today's price",
+    body: "Rose prices move with the season, so we confirm the current price and minimum quantity with the seller for you — no guessing, no surprises at the counter.",
   },
   {
     icon: Leaf,
@@ -172,8 +172,8 @@ function RosePricesPage() {
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Roses feel expensive at the florist because they pass through so
             many hands before they reach you. FlowerMarket.lk lists roses
-            directly from growers and florists across Sri Lanka — with the price
-            shown up front, so you can compare and buy closer to the source.
+            directly from growers and florists across Sri Lanka, so you can ask for
+            today's price and buy closer to the source.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -271,8 +271,8 @@ function RosePricesPage() {
             Rose listings on the marketplace
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Current retail and wholesale rose listings — each with the seller's
-            price shown up front.
+            Current retail and wholesale rose listings — send an enquiry for
+            today's price.
           </p>
         </div>
         {roses.length > 0 ? (
@@ -319,11 +319,11 @@ function RosePricesPage() {
           />
           <div>
             <h2 className="font-display text-2xl">
-              Shop roses at a price you can see
+              Shop roses straight from the seller
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Browse rose listings from growers and florists across Sri Lanka,
-              compare the listed prices, and send an enquiry to confirm
+              compare sellers, and send an enquiry to confirm the price,
               availability and delivery before you pay.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">

@@ -13,8 +13,7 @@ import { Textarea } from "@flowers/ui/components/textarea";
 import { Minus, Plus, Send, Trash2 } from "lucide-react";
 import { localizedName, type Locale } from "../../i18n";
 import { useT } from "../../i18n/react";
-import { hreflangLinks } from "../../lib/site";
-import { siteUrl } from "../../lib/site";
+import { SHOW_PRICES, hreflangLinks, siteUrl } from "../../lib/site";
 import { useEnquiry } from "../../lib/enquiry";
 import { track } from "../../lib/analytics";
 
@@ -59,7 +58,7 @@ function EnquiryPage() {
   }
 
   const waHref = buildWhatsappUrl(
-    buildEnquiryText({ items, form, locale, siteUrl: siteUrl(), sourceShop: sourceShop ? { name: localizedName(sourceShop, locale), slug: sourceShop.slug } : undefined }),
+    buildEnquiryText({ items, form, locale, siteUrl: siteUrl(), showPrices: SHOW_PRICES, sourceShop: sourceShop ? { name: localizedName(sourceShop, locale), slug: sourceShop.slug } : undefined }),
     WHATSAPP_NUMBER,
   );
 
@@ -122,8 +121,8 @@ function EnquiryPage() {
               <p className="mt-0.5 text-sm text-muted-foreground">
                 {item.listingType === "wholesale"
                   ? t.catalog.wholesaleBadge
-                  : t.catalog.retailBadge}{" "}
-                · {formatRupees(item.price)}
+                  : t.catalog.retailBadge}
+                {SHOW_PRICES && ` · ${formatRupees(item.price)}`}
               </p>
             </div>
 

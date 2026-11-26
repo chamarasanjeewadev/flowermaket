@@ -53,6 +53,8 @@ export interface BuildEnquiryTextInput {
   designNote?: string;
   /** Public URL of the AI-generated bouquet image to include in the message. */
   designImageUrl?: string;
+  /** Include each item's unit price. Defaults to true. */
+  showPrices?: boolean;
 }
 
 /**
@@ -61,6 +63,7 @@ export interface BuildEnquiryTextInput {
  */
 export function buildEnquiryText(input: BuildEnquiryTextInput): string {
   const { items, form, locale, siteUrl, designNote, designImageUrl } = input;
+  const showPrices = input.showPrices ?? true;
   const base = siteUrl.replace(/\/$/, "");
   const lines: string[] = ["Hello FlowerMarket.lk 🌸", ""];
   if (input.sourceShop) lines.push(`Requested shop: ${input.sourceShop.name}`, `${base}/${locale}/shops/${input.sourceShop.slug}`, "");
@@ -74,7 +77,7 @@ export function buildEnquiryText(input: BuildEnquiryTextInput): string {
     items.forEach((item, i) => {
       const type = item.listingType === "wholesale" ? "Wholesale" : "Retail";
       lines.push(
-        `${i + 1}. ${itemName(item, locale)} (${type}) × ${item.qty} — ${formatRupees(item.price)}`,
+        `${i + 1}. ${itemName(item, locale)} (${type}) × ${item.qty}${showPrices ? ` — ${formatRupees(item.price)}` : ""}`,
       );
       lines.push(`   ${base}/${locale}/products/${item.slug}`);
     });

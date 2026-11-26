@@ -96,8 +96,8 @@ export const Route = createFileRoute("/$locale/products/")({
         : "Flower Listings in Sri Lanka — Retail & Wholesale | FlowerMarket.lk";
     const description = isWholesaleLanding
       ? locale === "si"
-        ? "ශ්‍රී ලංකාවේ පළ කර ඇති තොග මල් බලන්න. රෝස, ජර්බෙරා සහ ක්‍රයිසැන්තමම් ලැයිස්තුගත මිල හා අවම ප්‍රමාණය අනුව සසඳන්න."
-        : "Browse wholesale flower listings in Sri Lanka. Compare listed prices and minimum quantities for roses, gerberas, chrysanthemums and event stems."
+        ? "ශ්‍රී ලංකාවේ පළ කර ඇති තොග මල් බලන්න. රෝස, ජර්බෙරා සහ ක්‍රයිසැන්තමම් ලැයිස්තු අවම ප්‍රමාණය අනුව සසඳන්න."
+        : "Browse wholesale flower listings in Sri Lanka. Compare minimum quantities for roses, gerberas, chrysanthemums and event stems."
       : locale === "si"
         ? "ශ්‍රී ලංකාවේ පළ කර ඇති සිල්ලර මල් කළඹ සහ තොග මල් කඳ බලන්න. ප්‍රවර්ගය, දිස්ත්‍රික්කය සහ වර්ගය අනුව පෙරහන් කරන්න."
         : "Browse retail bouquets and wholesale flower stems listed in Sri Lanka. Filter by category, district and type, then send an enquiry.";

@@ -4,6 +4,7 @@ import { cn } from "@flowers/ui/lib/utils";
 import { ChevronRight, BadgeCheck, MapPin } from "lucide-react";
 import { localizedName } from "../../i18n";
 import { useT } from "../../i18n/react";
+import { SHOW_PRICES } from "../../lib/site";
 import type { ShopDirectoryDTO } from "../../server/catalog";
 import { SELLER_TYPE_STYLE, SellerTypeBadges } from "./SellerTypeBadges";
 import { ShopAvatar } from "./ShopAvatar";
@@ -112,7 +113,9 @@ export function ShopCard({ shop }: { shop: ShopDirectoryDTO }) {
           <span className={shop.minPrice === null ? "text-muted-foreground" : "font-medium"}>
             {shop.minPrice === null
               ? t.shops.noProductsYet
-              : f(t.shops.fromPrice, { price: formatRupees(shop.minPrice) })}
+              : SHOW_PRICES
+                ? f(t.shops.fromPrice, { price: formatRupees(shop.minPrice) })
+                : null}
           </span>
           <span className="inline-flex items-center gap-0.5 font-medium text-brand-ink">
             {t.shops.visitShop}

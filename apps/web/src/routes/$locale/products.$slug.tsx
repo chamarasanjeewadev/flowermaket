@@ -1,6 +1,5 @@
 import * as React from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { formatRupees } from "@flowers/api/money";
 import { Badge } from "@flowers/ui/components/badge";
 import { ChevronRight, Clock, Info, MapPin } from "lucide-react";
 import { PriceBlock } from "../../components/catalog/PriceBlock";
@@ -14,7 +13,7 @@ import {
 import { ShopAvatar } from "../../components/sellers/ShopAvatar";
 import { SellerTypeBadges } from "../../components/sellers/SellerTypeBadges";
 import { useT } from "../../i18n/react";
-import { absoluteUrl, hreflangLinks } from "../../lib/site";
+import { SHOW_PRICES, absoluteUrl, hreflangLinks } from "../../lib/site";
 import {
   breadcrumbJsonLd,
   jsonLdScript,
@@ -56,8 +55,8 @@ export const Route = createFileRoute("/$locale/products/$slug")({
         : product.descriptionEn;
     const listingSummary =
       locale === "si"
-        ? `${districtName} හි ${shopName} විසින් ${formatRupees(product.price)} සඳහන් මිලට ලැයිස්තුගත කළ ${name} බලන්න. ලබා ගත හැකි බව සහ සැපයීම තහවුරු කිරීමට විමසන්න.`
-        : `View ${name} in ${districtName}, listed at ${formatRupees(product.price)} by ${shopName}. Send an enquiry to confirm availability, condition, and fulfilment.`;
+        ? `${districtName} හි ${shopName} විසින් ලැයිස්තුගත කළ ${name} බලන්න. මිල, ලබා ගත හැකි බව සහ සැපයීම තහවුරු කිරීමට විමසන්න.`
+        : `View ${name} in ${districtName}, listed by ${shopName}. Send an enquiry to confirm price, availability, condition, and fulfilment.`;
     const metaDescription = truncateMetaDescription(
       productDescription
         ? `${listingSummary} ${productDescription}`
@@ -93,19 +92,24 @@ export const Route = createFileRoute("/$locale/products/$slug")({
       ...(imageUrls.length > 0 ? { image: imageUrls } : {}),
       sku: product.id,
       category: product.category.nameEn,
-      offers: {
-        "@type": "Offer",
-        url: canonicalUrl,
-        priceCurrency: "LKR",
-        price: (product.price / 100).toFixed(2),
-        itemCondition: "https://schema.org/NewCondition",
-        availability,
-        seller: {
-          "@type": "Organization",
-          name: product.shop.nameEn,
-          url: absoluteUrl(`/${locale}/shops/${product.shop.slug}`),
-        },
-      },
+      // An Offer without a price is invalid, so omit it while prices are hidden.
+      ...(SHOW_PRICES
+        ? {
+            offers: {
+              "@type": "Offer",
+              url: canonicalUrl,
+              priceCurrency: "LKR",
+              price: (product.price / 100).toFixed(2),
+              itemCondition: "https://schema.org/NewCondition",
+              availability,
+              seller: {
+                "@type": "Organization",
+                name: product.shop.nameEn,
+                url: absoluteUrl(`/${locale}/shops/${product.shop.slug}`),
+              },
+            },
+          }
+        : {}),
     };
 
     const breadcrumbs = breadcrumbJsonLd([
@@ -124,11 +128,15 @@ export const Route = createFileRoute("/$locale/products/$slug")({
       meta: [
         { title },
         { name: "description", content: metaDescription },
-        {
-          property: "product:price:amount",
-          content: (product.price / 100).toFixed(2),
-        },
-        { property: "product:price:currency", content: "LKR" },
+        ...(SHOW_PRICES
+          ? [
+              {
+                property: "product:price:amount",
+                content: (product.price / 100).toFixed(2),
+              },
+              { property: "product:price:currency", content: "LKR" },
+            ]
+          : []),
         { property: "product:availability", content: socialAvailability },
         ...(imageUrls[0]
           ? [{ property: "og:image:alt", content: name }]

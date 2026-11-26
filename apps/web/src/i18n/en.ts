@@ -129,17 +129,17 @@ export const en = {
     heroTitle: "Flower listings in Sri Lanka",
     heroAccent: "— retail & wholesale.",
     heroLead: "Find flowers,",
-    heroHighlight: "prices included.",
+    heroHighlight: "straight from sellers.",
     heroSubtitle:
       "Browse listed retail bouquets and wholesale stems in one place. Filter by category, district and type, then send an enquiry on WhatsApp.",
     ctaShopRetail: "Browse retail",
     ctaBuyWholesale: "Browse wholesale",
     stickerTitle: "Retail & wholesale",
-    stickerSub: "See listed prices",
+    stickerSub: "Ask for today's price",
     heroStatListingsLabel: "Published listings",
     heroStatCategoriesLabel: "Categories with listings",
-    trust1Title: "Prices shown clearly",
-    trust1Body: "See each seller's listed price before you enquire.",
+    trust1Title: "Current prices on request",
+    trust1Body: "Send an enquiry and we confirm today's price and availability on WhatsApp.",
     trust2Title: "Seller details",
     trust2Body: "Every listing shows who sells it — florist, supplier or farmer.",
     trust3Title: "Simple enquiries",
@@ -166,7 +166,7 @@ export const en = {
     eyebrow: "Find flower listings by location",
     title: "Fresh flowers near me in Sri Lanka",
     intro:
-      "Choose a district to browse flower listings from sellers based nearby. Check the listed price and seller details, then send an enquiry to confirm availability.",
+      "Choose a district to browse flower listings from sellers based nearby. Check the seller details, then send an enquiry to confirm price and availability.",
     locationNote:
       "Districts show the seller's listed location. Delivery and collection options vary, so confirm them before paying.",
     browseAll: "Browse all flowers",
@@ -184,7 +184,7 @@ export const en = {
       "Open listings from sellers based in the area that suits you.",
     step2Title: "Review the listing",
     step2Body:
-      "Check the listed price, minimum quantity, seller, and preparation time.",
+      "Check the minimum quantity, seller, and preparation time.",
     step3Title: "Confirm before paying",
     step3Body:
       "Ask about current availability, flower condition, and delivery or collection.",
@@ -210,7 +210,7 @@ export const en = {
     notesPlaceholder: "Theme, colours, setup time, substitutions…",
     flowerItems: "Flower items",
     flowerItemsHint:
-      "Use a published listing price or add a custom flower, arrangement, or service.",
+      "Use a published listing or add a custom flower, arrangement, or service.",
     chooseListing: "Choose a current listing",
     addListing: "Add listing",
     noListings:
@@ -268,7 +268,7 @@ export const en = {
       "Buy from verified sellers across Sri Lanka — florists who arrange, suppliers who sell in bulk, and the farms that grow the flowers.",
     metaTitle: "Florists, Flower Suppliers & Farmers in Sri Lanka | FlowerMarket.lk",
     metaDescription:
-      "Browse verified florists, wholesale flower suppliers and flower farmers across Sri Lanka. See each seller's products and listed prices on FlowerMarket.lk.",
+      "Browse verified florists, wholesale flower suppliers and flower farmers across Sri Lanka. See each seller's products on FlowerMarket.lk.",
     countShops: "{count} sellers",
     empty: "No sellers listed yet",
     emptyBody:

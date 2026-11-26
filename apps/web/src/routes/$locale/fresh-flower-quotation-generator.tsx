@@ -67,7 +67,7 @@ import { toast } from "sonner";
 import { localizedName, type Locale } from "../../i18n";
 import { useT } from "../../i18n/react";
 import { jsonLdScript, localePath, socialMeta } from "../../lib/seo";
-import { absoluteUrl, hreflangLinks, siteUrl } from "../../lib/site";
+import { SHOW_PRICES, absoluteUrl, hreflangLinks, siteUrl } from "../../lib/site";
 import {
   humanizeCategorySlug,
   variantDisplayName,
@@ -271,7 +271,7 @@ function FlowerQuotationGeneratorPage() {
         localizedName(p, "en").toLowerCase() ===
           variantDisplayName(flower, "en").toLowerCase(),
     );
-    const unitPrice = matchedListing?.price ?? 0;
+    const unitPrice = SHOW_PRICES ? (matchedListing?.price ?? 0) : 0;
     setLines((current) => {
       const existing = current.find((l) => l.id === `catalog-${flower.id}`);
       if (existing) {

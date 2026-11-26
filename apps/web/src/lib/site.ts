@@ -8,6 +8,9 @@ import { LOCALES, type Locale } from "../i18n";
 
 export const FALLBACK_SITE_URL = "https://flowermarket.lk";
 
+/** Listing prices are hidden everywhere on the buyer site until real market prices are confirmed. */
+export const SHOW_PRICES = false;
+
 /** Primary public contact address, surfaced in the footer and structured data. */
 export const CONTACT_EMAIL = "hi@flowermarket.lk";
 /** The marketplace number is WhatsApp-only (no voice calls), so link to a chat, never `tel:`. */

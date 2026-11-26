@@ -40,8 +40,8 @@ export const Route = createFileRoute("/$locale/fresh-flowers-near-me")({
         : "Fresh Flowers Near Me in Sri Lanka | FlowerMarket.lk";
     const description =
       locale === "si"
-        ? "ඔබ අසල මල් සොයන්න. ශ්‍රී ලංකාවේ දිස්ත්‍රික්කය අනුව සිල්ලර මල් කළඹ සහ තොග මල් ලැයිස්තු බලා මිල සහ විකුණුම්කරුගේ තොරතුරු සසඳන්න."
-        : "Find fresh flower listings near you in Sri Lanka. Browse retail bouquets and wholesale stems by seller district, compare listed prices, and send an enquiry.";
+        ? "ඔබ අසල මල් සොයන්න. ශ්‍රී ලංකාවේ දිස්ත්‍රික්කය අනුව සිල්ලර මල් කළඹ සහ තොග මල් ලැයිස්තු බලා විකුණුම්කරුගේ තොරතුරු සසඳන්න."
+        : "Find fresh flower listings near you in Sri Lanka. Browse retail bouquets and wholesale stems by seller district, compare sellers, and send an enquiry.";
     const canonicalUrl = absoluteUrl(`/${locale}${SEO_PATH}`);
     const products = loaderData?.products ?? [];
     const collectionPage = {
