@@ -1,3 +1,7 @@
+/* Hallmark · v2.0.0 · redesign: full · theme: brand (FlowerMarket tangerine + ink + Fraunces, kept) · genre: editorial · shape: Catalogue, photo-led · hero: Stage (/) · signature: the overhead gerbera bouquet set large, bleeding off the stage · built: the project */
+/* Critique: florist sites lead with one big real bouquet and products within two scrolls; the old home led with a text block and a form. Fix: photograph first, categories as picture tiles, request card one scroll down. */
+/* Hallmark · dropped #featured-mobile · the phone-only duplicate of Latest listings merged into the single #featured section */
+/* Hallmark · reworded "adds a margin — here is where" to "adds a margin. Here is where" and "rose listings — send" to "rose listings. Send" · 19 names the dash */
 @import "@flowers/ui/globals.css";
 
 @media print {
@@ -14,8 +18,8 @@
     position: absolute;
     inset: 0;
     width: 100%;
-    background: white;
-    color: black;
+    background: var(--color-card);
+    color: var(--color-foreground);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -30,7 +34,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 32px 12px;
-    border-bottom: 2px solid #e5e7eb;
+    border-bottom: 2px solid var(--color-border);
     margin-bottom: 8px;
   }
 
@@ -47,15 +51,15 @@
 
   /* Nice card borders in print */
   article {
-    border: 1px solid #d1d5db !important;
-    margin-bottom: 6px;
+    border: 1px solid var(--color-input) !important;
+    margin-bottom: 8px;
     page-break-inside: avoid;
   }
 
   /* Summary sidebar becomes a footer block */
   aside {
     position: static !important;
-    border: 2px solid #d1d5db;
+    border: 2px solid var(--color-input);
     margin-top: 16px;
   }
 

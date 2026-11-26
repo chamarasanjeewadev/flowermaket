@@ -613,7 +613,7 @@ function FlowerQuotationGeneratorPage() {
               <Button
                 asChild
                 size="lg"
-                className="w-full bg-[#25D366] text-white hover:bg-[#1fb457]"
+                className="w-full bg-whatsapp text-white hover:bg-whatsapp-hover"
               >
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={onQuotationSend}>
                   <Send className="size-4" aria-hidden="true" />
@@ -762,7 +762,7 @@ function FlowerQuotationGeneratorPage() {
                         aria-label={`${t.quotation.addToQuote}: ${displayName}`}
                         aria-pressed={isAdded}
                         className={[
-                          "group relative w-full overflow-hidden rounded-2xl border transition-all duration-200 cursor-pointer text-left",
+                          "group relative w-full overflow-hidden rounded-2xl border transition-colors duration-200 cursor-pointer text-left",
                           isAdded
                             ? "border-brand/50 bg-brand/5 ring-1 ring-brand/30"
                             : "border-border bg-card hover:border-brand/30 hover:shadow-md",
@@ -851,7 +851,7 @@ function FlowerQuotationGeneratorPage() {
             <Button
               asChild
               size="sm"
-              className="shrink-0 bg-[#25D366] text-white hover:bg-[#1fb457]"
+              className="shrink-0 bg-whatsapp text-white hover:bg-whatsapp-hover"
             >
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={onQuotationSend}>
                 <Send className="size-3.5" aria-hidden="true" />

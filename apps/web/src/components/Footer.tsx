@@ -86,9 +86,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track.whatsappLead("footer")}
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground transition-colors hover:text-[#128C7E]"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground transition-colors hover:text-whatsapp-ink"
             >
-              <WhatsAppGlyph className="size-4 text-[#25D366]" />
+              <WhatsAppGlyph className="size-4 text-whatsapp" />
               {CONTACT_WHATSAPP_DISPLAY}
             </a>
             <p className="text-xs text-muted-foreground">

@@ -68,6 +68,11 @@
   --lilac: #b98be0;
   --coral: #e8654a;
 
+  /* WhatsApp is the marketplace's enquiry channel; its own green, never decoration. */
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1fb457;
+  --whatsapp-ink: #128c7e;
+
   /* Elevation for floating layers only */
   --elev-float: 0 1px 2px rgb(22 22 42 / 0.04),
     0 12px 32px -12px rgb(22 22 42 / 0.18);
@@ -155,12 +160,19 @@
   --color-peach: var(--peach);
   --color-lilac: var(--lilac);
   --color-coral: var(--coral);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-ink: var(--whatsapp-ink);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
     outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+  html,
+  body {
+    overflow-x: clip;
   }
   body {
     background-color: var(--color-background);

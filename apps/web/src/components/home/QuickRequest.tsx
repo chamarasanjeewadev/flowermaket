@@ -233,7 +233,7 @@ export function QuickRequest({
       {/* Popular chips */}
       {featured.length > 0 && (
         <div className="mt-3">
-          <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">{c.popular}</p>
+          <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">{c.popular}</p>
           <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {featured.slice(0, 10).map((f) => (
               <li key={f.id} className="shrink-0">
@@ -258,7 +258,7 @@ export function QuickRequest({
       {/* List */}
       <div className="mt-4">
         <div className="mb-1.5 flex items-center justify-between">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{c.yourList}</p>
+          <p className="text-[13px] font-medium text-muted-foreground">{c.yourList}</p>
           {lines.length > 0 && (
             <span className="text-xs text-muted-foreground">{c.items.replace("{n}", String(lines.length))}</span>
           )}
@@ -334,7 +334,7 @@ export function QuickRequest({
           if (!canSend) return e.preventDefault();
           track.whatsappLead("home_quick_request");
         }}
-        className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-[15px] font-semibold text-white transition ${canSend ? "hover:bg-[#1fb457] active:scale-[0.99]" : "pointer-events-none opacity-50"}`}
+        className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-whatsapp text-[15px] font-semibold text-white transition ${canSend ? "hover:bg-whatsapp-hover active:scale-[0.99]" : "pointer-events-none opacity-50"}`}
       >
         <Send className="size-4" aria-hidden="true" />
         {c.send}

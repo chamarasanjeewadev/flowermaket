@@ -226,7 +226,7 @@ function EnquiryPage() {
         <Button
           asChild
           size="lg"
-          className="w-full bg-[#25D366] text-white hover:bg-[#1fb457]"
+          className="w-full bg-whatsapp text-white hover:bg-whatsapp-hover"
         >
           <a
             href={waHref}

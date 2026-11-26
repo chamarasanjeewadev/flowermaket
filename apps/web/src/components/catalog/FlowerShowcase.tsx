@@ -33,7 +33,7 @@ export function FlowerShowcase({
                 alt={name}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
+                className="h-full w-full object-contain"
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src =
                     "/placeholder-flower.svg";
@@ -49,7 +49,7 @@ export function FlowerShowcase({
                 to={href}
                 className="mt-3 w-fit text-sm font-semibold text-brand-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {ctaLabel} &rarr;
+                {ctaLabel}
               </Link>
             ) : onEnquire ? (
               <button
@@ -57,7 +57,7 @@ export function FlowerShowcase({
                 onClick={() => onEnquire(flower)}
                 className="mt-3 w-fit text-sm font-semibold text-brand-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {ctaLabel} &rarr;
+                {ctaLabel}
               </button>
             ) : null}
           </li>

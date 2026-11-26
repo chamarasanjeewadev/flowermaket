@@ -213,7 +213,7 @@ function RosePricesPage() {
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           The price of a rose is really the price of its journey. Every stop
-          between the farm and the shop counter adds a margin — here is where
+          between the farm and the shop counter adds a margin. Here is where
           the money goes.
         </p>
         <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -271,7 +271,7 @@ function RosePricesPage() {
             Rose listings on the marketplace
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Current retail and wholesale rose listings — send an enquiry for
+            Current retail and wholesale rose listings. Send an enquiry for
             today's price.
           </p>
         </div>

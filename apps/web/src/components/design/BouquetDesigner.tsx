@@ -203,7 +203,7 @@ export default function BouquetDesigner({ flowers }: { flowers: ProductListItemD
           )}
 
           {showMoreDesignsWa && (
-            <Button asChild size="sm" className="bg-[#25D366] text-white hover:bg-[#1fb457]">
+            <Button asChild size="sm" className="bg-whatsapp text-white hover:bg-whatsapp-hover">
               <a
                 href={moreDesignsWaHref}
                 target="_blank"
@@ -220,13 +220,13 @@ export default function BouquetDesigner({ flowers }: { flowers: ProductListItemD
             <Button
               size="lg"
               disabled
-              className="bg-[#25D366] text-white hover:bg-[#1fb457]"
+              className="bg-whatsapp text-white hover:bg-whatsapp-hover"
             >
               <Send className="size-4" aria-hidden="true" />
               {t.design.sendWhatsapp}
             </Button>
           ) : (
-            <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1fb457]">
+            <Button asChild size="lg" className="bg-whatsapp text-white hover:bg-whatsapp-hover">
               <a
                 href={waHref}
                 target="_blank"

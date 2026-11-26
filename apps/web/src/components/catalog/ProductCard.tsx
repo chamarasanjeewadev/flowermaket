@@ -37,7 +37,7 @@ export function ProductCard({
           src={img}
           alt={name}
           loading="lazy"
-          className="size-full object-cover mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+          className="size-full object-cover mix-blend-multiply"
         />
         <Badge
           variant={isWholesale ? "brand" : "sticker"}

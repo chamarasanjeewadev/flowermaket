@@ -299,7 +299,7 @@ export function Header({ session }: { session: SessionUser }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const navLink =
-    "rounded-full px-3 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-foreground/65 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&.active]:text-foreground";
+    "whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-foreground/65 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&.active]:text-foreground";
 
   return (
     <header className="glass sticky top-0 z-40 border-b border-foreground/[0.06]">
@@ -308,7 +308,7 @@ export function Header({ session }: { session: SessionUser }) {
 
         <nav
           aria-label={t.nav.siteNavigation}
-          className="mx-auto hidden items-center gap-1 md:flex"
+          className="mx-auto hidden items-center gap-1 lg:flex"
         >
           <Link to="/$locale/products" params={{ locale }} className={navLink}>
             {t.nav.browse}
@@ -352,7 +352,7 @@ export function Header({ session }: { session: SessionUser }) {
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-1.5 md:ml-0">
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5 lg:ml-0">
           <Link
             to="/$locale/products"
             params={{ locale }}
@@ -367,7 +367,7 @@ export function Header({ session }: { session: SessionUser }) {
             rel="noopener noreferrer"
             onClick={() => track.whatsappLead("header")}
             aria-label={t.nav.whatsapp}
-            className="inline-flex size-10 items-center justify-center rounded-full text-[#25D366] transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-10 items-center justify-center rounded-full text-whatsapp transition-colors hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <WhatsAppGlyph className="size-[19px]" />
           </a>
@@ -408,7 +408,7 @@ export function Header({ session }: { session: SessionUser }) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="lg:hidden"
                 aria-label={t.nav.openMenu}
               >
                 <Menu className="size-5" aria-hidden="true" />
@@ -496,7 +496,7 @@ export function Header({ session }: { session: SessionUser }) {
                     "w-full gap-2",
                   )}
                 >
-                  <WhatsAppGlyph className="size-4 text-[#25D366]" />
+                  <WhatsAppGlyph className="size-4 text-whatsapp" />
                   {t.nav.whatsapp}
                 </a>
                 {session.kind === "anonymous" && (

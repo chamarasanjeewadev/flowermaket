@@ -38,7 +38,7 @@ export function ShopCard({ shop }: { shop: ShopDirectoryDTO }) {
             src={shop.bannerUrl}
             alt=""
             loading="lazy"
-            className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+            className="size-full object-cover"
           />
         ) : previews.length > 0 ? (
           <div
@@ -58,7 +58,7 @@ export function ShopCard({ shop }: { shop: ShopDirectoryDTO }) {
                 alt=""
                 loading="lazy"
                 className={cn(
-                  "size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none",
+                  "size-full object-cover",
                   previews.length >= 3 && i === 0 && "col-span-2 row-span-2",
                 )}
               />

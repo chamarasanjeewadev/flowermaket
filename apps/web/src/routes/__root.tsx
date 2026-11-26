@@ -72,14 +72,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const routerState = useRouterState();
   const locale = localeFromPath(routerState.location.pathname);
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className="overflow-x-clip" suppressHydrationWarning>
       <head>
         {GTM_ID && (
           <script dangerouslySetInnerHTML={{ __html: gtmHeadScript(GTM_ID) }} />
         )}
         <HeadContent />
       </head>
-      <body className="min-h-dvh font-sans antialiased">
+      <body className="min-h-dvh overflow-x-clip font-sans antialiased">
         {GTM_ID && (
           <noscript>
             <iframe
