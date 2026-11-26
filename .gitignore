@@ -18,3 +18,4 @@ _to_delete_scaffold.tar.gz
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+.hallmark/
