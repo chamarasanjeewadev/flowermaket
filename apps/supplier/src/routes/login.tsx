@@ -15,8 +15,9 @@ import { AuthShell } from "../components/AuthShell";
 export const Route = createFileRoute("/login")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { error?: string; redirect?: string } => ({
+  ): { error?: string; redirect?: string; notice?: "email_link" } => ({
     error: typeof search.error === "string" ? search.error : undefined,
+    notice: search.notice === "email_link" ? "email_link" : undefined,
     redirect: typeof search.redirect === "string" ? search.redirect : undefined,
   }),
   component: LoginPage,
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   const { session } = Route.useRouteContext();
-  const { error: searchError, redirect: redirectTo } = Route.useSearch();
+  const { error: searchError, redirect: redirectTo, notice } = Route.useSearch();
   const afterLogin = safeRedirectPath(redirectTo);
   const { t } = useT();
   const router = useRouter();
@@ -77,6 +78,11 @@ function LoginPage() {
         </div>
       ) : (
         <div className="space-y-4">
+          {notice === "email_link" && !error && (
+            <Alert>
+              <AlertDescription>{t.auth.emailLinkNotice}</AlertDescription>
+            </Alert>
+          )}
           {error && (
             <Alert variant="destructive">
               <AlertDescription>{error}</AlertDescription>

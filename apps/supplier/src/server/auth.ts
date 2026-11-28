@@ -22,6 +22,7 @@ function toE164(phone: string): string {
 export interface SignInResult {
   ok: boolean;
   message?: string;
+  needsConfirmation?: boolean;
 }
 
 /**
@@ -78,13 +79,14 @@ export const signUp = createServerFn({ method: "POST" })
           'Supabase is not configured — the portal is running in dev mode. Use "Continue to dashboard".',
       };
     }
-    const { error } = await supabase.auth.signUp({
+    const { data: res, error } = await supabase.auth.signUp({
       email: data.email,
       password: data.password,
       options: { emailRedirectTo: `${currentOrigin()}/auth/callback` },
     });
     if (error) return { ok: false, message: error.message };
-    return { ok: true };
+    // No session means email confirmation is required before they can sign in.
+    return { ok: true, needsConfirmation: !res.session };
   });
 
 export interface InviteDetails {
@@ -208,7 +210,7 @@ export const exchangeAuthCode = createServerFn({ method: "POST" })
     if (error) return { ok: false, message: error.message };
     const next = getCookies()[NEXT_COOKIE];
     setCookie(NEXT_COOKIE, "", { path: "/", maxAge: 0 });
-    return { ok: true, next: safeRedirectPath(next) };
+    return { ok: true, next: next ? safeRedirectPath(next) : undefined };
   });
 
 // ---------------------------------------------------------------------------

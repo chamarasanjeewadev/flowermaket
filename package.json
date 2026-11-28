@@ -15,9 +15,15 @@
     "db:studio": "pnpm --filter @flowers/db db:studio",
     "deploy:web": "pnpm --filter @flowers/web deploy:cf",
     "deploy:supplier": "pnpm --filter @flowers/supplier deploy:cf",
-    "deploy:admin": "pnpm --filter @flowers/admin deploy:cf"
+    "deploy:admin": "pnpm --filter @flowers/admin deploy:cf",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@flowers/db": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.1",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "3.4.9",
     "turbo": "^2.10.9",
     "typescript": "^6.0.2"
   },

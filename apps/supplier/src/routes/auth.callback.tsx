@@ -11,16 +11,22 @@ import { exchangeAuthCode } from "../server/auth";
 export const Route = createFileRoute("/auth/callback")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { code?: string; redirect?: string; error_description?: string } => ({
+  ): { code?: string; redirect?: string; error_code?: string; error_description?: string } => ({
     code: typeof search.code === "string" ? search.code : undefined,
     redirect:
       typeof search.redirect === "string" ? search.redirect : undefined,
+    error_code: typeof search.error_code === "string" ? search.error_code : undefined,
     error_description:
       typeof search.error_description === "string"
         ? search.error_description
         : undefined,
   }),
   beforeLoad: async ({ search }) => {
+    // Email link already used (e.g. by a mail scanner) or expired: the address is
+    // usually confirmed already, so ask them to sign in rather than show an error.
+    if (search.error_code === "otp_expired") {
+      throw redirect({ to: "/login", search: { notice: "email_link" } });
+    }
     if (!search.code) {
       throw redirect({
         to: "/login",
@@ -32,6 +38,11 @@ export const Route = createFileRoute("/auth/callback")({
       });
     }
     const result = await exchangeAuthCode({ data: { code: search.code } });
+    // Email confirmation opened in another browser/device: Supabase has
+    // confirmed the address, but there is no PKCE verifier here to sign in.
+    if (!result.ok && /verifier|flow state/i.test(result.message ?? "")) {
+      throw redirect({ to: "/login", search: { notice: "email_link" } });
+    }
     if (!result.ok) {
       throw redirect({
         to: "/login",

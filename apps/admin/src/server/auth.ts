@@ -114,5 +114,5 @@ export const exchangeAuthCode = createServerFn({ method: "POST" })
     if (error) return { ok: false, message: error.message };
     const next = getCookies()[NEXT_COOKIE];
     setCookie(NEXT_COOKIE, "", { path: "/", maxAge: 0 });
-    return { ok: true, next: safeRedirectPath(next) };
+    return { ok: true, next: next ? safeRedirectPath(next) : undefined };
   });

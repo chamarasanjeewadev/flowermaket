@@ -43,6 +43,11 @@ function RegisterPage() {
         setError(result.message ?? t.auth.registerFailed);
         return;
       }
+      if (result.needsConfirmation) {
+        setNotice(t.auth.registerCheckEmail);
+        setPassword("");
+        return;
+      }
       await router.invalidate();
       // If a session was established (email confirmation off), onboarding loads;
       // otherwise the user confirms by email and signs in.
@@ -51,7 +56,7 @@ function RegisterPage() {
         search: invite ? { invite } : {},
       });
     } catch {
-      setNotice(t.auth.registerCheckEmail);
+      setError(t.auth.registerFailed);
     } finally {
       setBusy(false);
     }
@@ -110,7 +115,12 @@ function RegisterPage() {
         </form>
         <p className="rounded-xl bg-muted px-4 py-3 text-center text-base text-foreground">
           {t.auth.haveAccount}{" "}
-          <Link to="/login" className="font-semibold text-brand-ink underline underline-offset-4">
+          <Link
+            to="/login"
+            // Keep the invite through email confirmation → sign in → onboarding.
+            search={invite ? { redirect: `/onboarding?invite=${encodeURIComponent(invite)}` } : {}}
+            className="font-semibold text-brand-ink underline underline-offset-4"
+          >
             {t.auth.signIn}
           </Link>
         </p>
