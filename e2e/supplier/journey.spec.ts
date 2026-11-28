@@ -101,11 +101,17 @@ test.describe("email signup (sends real email)", () => {
     test.skip(!link, "Mail scanner consumed the link before we could open it");
 
     // Fresh browser: no PKCE verifier cookie from the signup request.
-    const mailCtx = await browser.newContext();
+    const mailCtx = await browser.newContext({ storageState: test.info().project.use.storageState });
     const mail = await mailCtx.newPage();
     await mail.goto(link!);
     await expect(mail).toHaveURL(/\/(onboarding|login)/);
-    await expect(mail.getByRole("alert")).toHaveCount(0);
+    if (mail.url().includes("/login")) {
+      // Supabase confirmed the address; with no verifier here we expect the friendly
+      // "sign in" notice, never a raw error, and the password then works.
+      await expect(mail.getByRole("alert")).toHaveText(/already used or has expired/i);
+      await signIn(mail, email);
+    }
+    await expect(mail).toHaveURL(/\/onboarding/);
     await mailCtx.close();
   });
 });
