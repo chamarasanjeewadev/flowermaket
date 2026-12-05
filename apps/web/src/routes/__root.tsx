@@ -13,6 +13,7 @@ import { SearchX } from "lucide-react";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
+import { Snowfall } from "../components/Snowfall";
 import { EnquiryProvider } from "../lib/enquiry";
 import { GTM_ID, gtmHeadScript } from "../lib/analytics";
 import { getDict, isLocale, type Locale } from "../i18n";
@@ -92,6 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           </noscript>
         )}
         {children}
+        <Snowfall />
         <Scripts />
       </body>
     </html>
